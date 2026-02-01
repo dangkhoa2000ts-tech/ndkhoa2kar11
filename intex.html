@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyen Dang Khoa - Profile</title>
+    <style>
+        /* Cấu hình màu sắc sang trọng */
+        :root {
+            --bg-color: #020c1b;
+            --card-bg: #0a192f;
+            --accent-color: #64ffda;
+            --text-main: #ccd6f6;
+            --text-sub: #8892b0;
+            --error: #ff4d4d;
+            --success: #00ff88;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 550px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            text-align: center;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.3);
+        }
+
+        /* Hiệu ứng số chạy trên cùng 1 hàng */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            flex: 1;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        /* Định dạng các nút chức năng đồng nhất */
+        .function-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 55px;
+            background: transparent;
+            color: var(--text-main);
+            text-decoration: none;
+            border: 1.5px solid var(--accent-color);
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .btn:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.2);
+        }
+
+        /* Phần Quyên Góp */
+        #donate-form {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: var(--accent-color); font-size: 0.9rem; }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #112240;
+            border: 1px solid #233554;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        #result-msg {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .error-text { color: var(--error); font-size: 0.9rem; }
+        .success-text { color: var(--success); font-size: 1.3rem; }
+
+        /* Admin Layout */
+        #admin-panel { display: none; }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.8rem;
+        }
+        .admin-table th, .admin-table td {
+            border: 1px solid #233554;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .hidden-trigger {
+            opacity: 0.1;
+            margin-top: 50px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe style="display:none" width="0" height="0" 
+        src="https://www.youtube.com/embed/wRRSdRxCDKQ?autoplay=1&loop=1&playlist=wRRSdRxCDKQ" 
+        allow="autoplay">
+    </iframe>
+
+    <div class="container" id="main-ui">
+        <h1>NGUYEN DANG KHOA</h1>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-value" id="follow-count">0</span>
+                <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="friend-count">0</span>
+                <span class="stat-label">Bạn bè</span>
+            </div>
+        </div>
+
+        <div class="function-list">
+            <a href="https://www.facebook.com/thieuemanhmattatca" class="btn" target="_blank">FaceBook: Dang Khoa (off)</a>
+            <a href="https://discord.com/channels/@me" class="btn" target="_blank">Discord: Chat Me</a>
+            <a href="https://www.tiktok.com/@ngdangkhoaz" class="btn" target="_blank">Tiktok: ngdangkhoaz</a>
+            <button class="btn" onclick="toggleDonate()">Quyên Góp (Nạp Thẻ)</button>
+        </div>
+
+        <div id="donate-form">
+            <div class="input-group">
+                <label>Nhà mạng</label>
+                <select id="telco">
+                    <option value="Viettel">Viettel</option>
+                    <option value="Mobifone">Mobifone</option>
+                    <option value="Vinaphone">Vinaphone</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Giá thẻ</label>
+                <select id="amount">
+                    <option value="10.000">10.000đ</option>
+                    <option value="20.000">20.000đ</option>
+                    <option value="50.000">50.000đ</option>
+                    <option value="100.000">100.000đ</option>
+                    <option value="500.000">500.000đ</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Số Seri</label>
+                <input type="text" id="seri" placeholder="Nhập seri">
+            </div>
+            <div class="input-group">
+                <label>Mã thẻ</label>
+                <input type="text" id="pin" placeholder="Nhập mã thẻ">
+            </div>
+            <button class="btn" style="background: var(--accent-color); color: var(--bg-color);" onclick="processDonate()">Gửi Thông Tin</button>
+            <div id="result-msg"></div>
+        </div>
+
+        <div class="hidden-trigger" onclick="loginAdmin()">Admin Access</div>
+    </div>
+
+    <div class="container" id="admin-panel">
+        <h2 style="color:var(--accent-color)">Dữ Liệu Thẻ Cào</h2>
+        <div id="admin-content"></div>
+        <button class="btn" style="margin-top:20px" onclick="location.reload()">Thoát</button>
+    </div>
+
+    <script>
+        // 1. Logic chạy số vô hạn (Followers & Bạn bè)
+        let count = 1;
+        let isIncreasing = true;
+        const followEl = document.getElementById('follow-count');
+        const friendEl = document.getElementById('friend-count');
+
+        function updateNumbers() {
+            if (isIncreasing) {
+                count += 8888; // Tốc độ tăng
+                if (count >= 1000000) { count = 1000000; isIncreasing = false; }
+            } else {
+                count -= 8888; // Tốc độ giảm
+                if (count <= 1000) { count = 1000; isIncreasing = true; }
+            }
+            
+            const formatted = count.toLocaleString();
+            followEl.innerText = formatted;
+            friendEl.innerText = formatted;
+            
+            requestAnimationFrame(updateNumbers);
+        }
+        updateNumbers();
+
+        // 2. Hiện/Ẩn Form Quyên Góp
+        function toggleDonate() {
+            const form = document.getElementById('donate-form');
+            form.style.display = (form.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // 3. Xử lý nạp thẻ
+        function processDonate() {
+            const telco = document.getElementById('telco').value;
+            const amount = document.getElementById('amount').value;
+            const seri = document.getElementById('seri').value;
+            const pin = document.getElementById('pin').value;
+            const msg = document.getElementById('result-msg');
+            
+            let isValid = false;
+
+            // Kiểm tra quy tắc nhà mạng
+            if (telco === "Viettel") {
+                if ((seri.length === 11 && pin.length === 13) || (seri.length === 14 && pin.length === 15)) {
+                    isValid = true;
+                }
+            } else if (telco === "Mobifone") {
+                if (seri.length === 15 && pin.length === 12) isValid = true;
+            } else if (telco === "Vinaphone") {
+                if (seri.length === 14 && pin.length === 12) isValid = true;
+            }
+
+            if (isValid) {
+                msg.innerHTML = '<span class="success-text">ATM của Dang Khoa đã có thêm tiền và cảm ơn bạn nhé</span>';
+                // Lưu vào Admin (LocalStorage giả lập)
+                let logs = JSON.parse(localStorage.getItem('khoa_logs') || "[]");
+                logs.push({ telco, amount, seri, pin, time: new Date().toLocaleString() });
+                localStorage.setItem('khoa_logs', JSON.stringify(logs));
+            } else {
+                msg.innerHTML = '<span class="error-text">mã thẻ không đúng và vui lòng nhạp lại</span>';
+            }
+        }
+
+        // 4. Hệ thống Admin
+        function loginAdmin() {
+            const pass = prompt("Nhập mật khẩu Admin:");
+            if (pass === "15112011K") {
+                document.getElementById('main-ui').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                renderAdminData();
+            } else {
+                alert("Mật khẩu sai!");
+            }
+        }
+
+        function renderAdminData() {
+            let logs = JSON.parse(localStorage.getItem('khoa_logs') || "[]");
+            let html = '<table class="admin-table"><tr><th>Mạng</th><th>Giá</th><th>Seri</th><th>Mã</th></tr>';
+            logs.forEach(item => {
+                html += `<tr><td>${item.telco}</td><td>${item.amount}</td><td>${item.seri}</td><td>${item.pin}</td></tr>`;
+            });
+            html += '</table>';
+            document.getElementById('admin-content').innerHTML = logs.length ? html : "Chưa có dữ liệu thẻ.";
+        }
+    </script>
+</body>
+</html>
